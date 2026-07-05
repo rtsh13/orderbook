@@ -28,6 +28,7 @@ add_library(ob_core STATIC
     src/itch_reader.cpp
     src/itch_parser.cpp
     src/sinks.cpp
+    src/match_engine.cpp
 )
 target_include_directories(ob_core PUBLIC include)
 target_link_libraries(ob_core PUBLIC ob_warnings PRIVATE ob_sanitizers)
