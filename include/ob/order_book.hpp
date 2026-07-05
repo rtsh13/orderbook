@@ -31,6 +31,9 @@ public:
 
     void   add(Order* o);
     Order* delete_order(OrderId id);
+    Order* execute(OrderId id, Qty qty);
+    Order* execute_with_price(OrderId id, Qty qty, Price trade_price);
+    Order* cancel(OrderId id, Qty delta);
     Order* find(OrderId id) const;
 
     Price best_bid() const noexcept;
@@ -47,6 +50,7 @@ public:
 
 private:
     template <class Map> Order* delete_impl(Map& side, OrderId id);
+    template <class Map> Order* decrement_impl(Map& side, OrderId id, Qty delta);
     void erase_from_deque(std::deque<Order*>& d, Order* target);
 
     BidMap bids_;

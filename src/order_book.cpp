@@ -58,6 +58,47 @@ Order* OrderBook::delete_order(OrderId id) {
                                            : delete_impl(asks_, id);
 }
 
+template <class Map>
+Order* OrderBook::decrement_impl(Map& side, OrderId id, Qty delta) {
+    auto ix = index_.find(id);
+    if (ix == index_.end()) return nullptr;
+    Order* o = ix->second;
+
+    auto level_it = side.find(o->price);
+    assert(level_it != side.end());
+
+    if (delta >= o->qty) {
+        level_it->second.total_qty -= o->qty;
+        erase_from_deque(level_it->second.orders, o);
+        if (level_it->second.orders.empty()) side.erase(level_it);
+        index_.erase(ix);
+        o->qty = 0;
+        return o;
+    } else {
+        o->qty -= delta;
+        level_it->second.total_qty -= delta;
+        return nullptr;
+    }
+}
+
+Order* OrderBook::execute(OrderId id, Qty qty) {
+    auto ix = index_.find(id);
+    if (ix == index_.end()) return nullptr;
+    return (ix->second->side == Side::Bid) ? decrement_impl(bids_, id, qty)
+                                           : decrement_impl(asks_, id, qty);
+}
+
+Order* OrderBook::execute_with_price(OrderId id, Qty qty, Price /*trade_price*/) {
+    return execute(id, qty);
+}
+
+Order* OrderBook::cancel(OrderId id, Qty delta) {
+    auto ix = index_.find(id);
+    if (ix == index_.end()) return nullptr;
+    return (ix->second->side == Side::Bid) ? decrement_impl(bids_, id, delta)
+                                           : decrement_impl(asks_, id, delta);
+}
+
 Price OrderBook::best_bid() const noexcept {
     return bids_.empty() ? std::numeric_limits<Price>::min() : bids_.begin()->first;
 }
