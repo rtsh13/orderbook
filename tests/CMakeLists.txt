@@ -1,0 +1,8 @@
+include(GoogleTest)
+
+function(ob_add_test name)
+    add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE
+        ob_core GTest::gtest_main Threads::Threads ob_warnings ob_sanitizers)
+    gtest_discover_tests(${name})
+endfunction()

@@ -1,0 +1,13 @@
+build/
+build-*/
+.cache/
+compile_commands.json
+*.o
+*.a
+*.so
+*.dylib
+.DS_Store
+benchmarks/reports/*.data
+benchmarks/reports/*.svg.tmp
+tests/fixtures/*.itch
+!tests/fixtures/golden_scenario.itch

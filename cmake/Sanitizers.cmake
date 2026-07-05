@@ -1,0 +1,12 @@
+add_library(ob_sanitizers INTERFACE)
+option(OB_ENABLE_ASAN "Enable AddressSanitizer" OFF)
+option(OB_ENABLE_UBSAN "Enable UndefinedBehaviorSanitizer" OFF)
+
+if(OB_ENABLE_ASAN)
+    target_compile_options(ob_sanitizers INTERFACE -fsanitize=address -fno-omit-frame-pointer)
+    target_link_options(ob_sanitizers INTERFACE -fsanitize=address)
+endif()
+if(OB_ENABLE_UBSAN)
+    target_compile_options(ob_sanitizers INTERFACE -fsanitize=undefined)
+    target_link_options(ob_sanitizers INTERFACE -fsanitize=undefined)
+endif()
