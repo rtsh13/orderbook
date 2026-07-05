@@ -21,7 +21,10 @@ FetchContent_Declare(benchmark
 set(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest benchmark)
 
-add_library(ob_core STATIC src/version.cpp)
+add_library(ob_core STATIC
+    src/version.cpp
+    src/order_pool.cpp
+)
 target_include_directories(ob_core PUBLIC include)
 target_link_libraries(ob_core PUBLIC ob_warnings PRIVATE ob_sanitizers)
 
