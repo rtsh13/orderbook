@@ -24,6 +24,7 @@ FetchContent_MakeAvailable(googletest benchmark)
 add_library(ob_core STATIC
     src/version.cpp
     src/order_pool.cpp
+    src/order_book.cpp
 )
 target_include_directories(ob_core PUBLIC include)
 target_link_libraries(ob_core PUBLIC ob_warnings PRIVATE ob_sanitizers)
