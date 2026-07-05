@@ -8,3 +8,4 @@ function(ob_add_test name)
 endfunction()
 
 ob_add_test(test_types)
+ob_add_test(test_spsc_ring)
