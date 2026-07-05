@@ -25,6 +25,7 @@ add_library(ob_core STATIC
     src/version.cpp
     src/order_pool.cpp
     src/order_book.cpp
+    src/itch_reader.cpp
 )
 target_include_directories(ob_core PUBLIC include)
 target_link_libraries(ob_core PUBLIC ob_warnings PRIVATE ob_sanitizers)
