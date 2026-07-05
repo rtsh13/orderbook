@@ -1,0 +1,11 @@
+services:
+  bench:
+    build: .
+    working_dir: /work
+    volumes:
+      - ../:/work
+    command: ["bash", "scripts/run_benchmarks.sh"]
+    cap_add:
+      - SYS_ADMIN
+    security_opt:
+      - seccomp:unconfined

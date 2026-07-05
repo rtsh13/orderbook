@@ -37,6 +37,31 @@ Reproduce: `./scripts/run_benchmarks.sh` — writes `benchmarks/reports/*.json`.
 Table cells are the only intentional placeholders in this repo — every
 other implementation is complete.
 
+### Reproducible benchmarks (Docker)
+
+Linux tooling (`perf`, `valgrind`) runs inside the container. From the repo
+root on macOS or Linux:
+
+```
+docker compose -f docker/compose.yml build
+docker compose -f docker/compose.yml run --rm bench
+```
+
+Results appear in `benchmarks/reports/`.
+
+### Real ITCH data
+
+```
+scripts/fetch_itch_sample.sh 01302019
+./build/apps/replay_itch \
+    --file tests/fixtures/01302019.NASDAQ_ITCH50 \
+    --symbol AAPL \
+    --audit /tmp/aapl.audit \
+    --snapshot /tmp/aapl.snap
+```
+
+Sample files are ~5-8 GB. They are gitignored; do not commit them.
+
 Rough Apple Silicon smoke numbers (unoptimized, single Release build,
 no core pinning) for context:
 - `bm_end_to_end/1000000`: ~102 ns/event, ~9.8M msg/sec
