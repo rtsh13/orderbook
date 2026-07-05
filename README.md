@@ -62,6 +62,19 @@ scripts/fetch_itch_sample.sh 01302019
 
 Sample files are ~5-8 GB. They are gitignored; do not commit them.
 
+### Profiling
+
+Inside the Docker image:
+
+```
+docker compose -f docker/compose.yml run --rm bench bash scripts/profile.sh
+```
+
+Produces `benchmarks/reports/perf_stat.txt`, `perf.data`, `flamegraph.svg`,
+and `callgrind.out`. The flamegraph step requires
+[FlameGraph](https://github.com/brendangregg/FlameGraph) scripts on `PATH`;
+add them to the Dockerfile if the SVG is missing.
+
 Rough Apple Silicon smoke numbers (unoptimized, single Release build,
 no core pinning) for context:
 - `bm_end_to_end/1000000`: ~102 ns/event, ~9.8M msg/sec
